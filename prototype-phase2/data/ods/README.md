@@ -4,6 +4,10 @@ Place official NIH Office of Dietary Supplements fact-sheet excerpts here as
 UTF-8 Markdown files, or add reviewed JSON records in the format described
 below. The application does not fetch or search the web.
 
+The complete bilingual consumer sheets in the reference library are separate
+from this Decision Card index. See the [qualified review handoff](../../review/REVIEW-WORKFLOW.md)
+for the candidate mappings and migration criteria.
+
 Markdown files are chunked and indexed for passage retrieval. They are assigned
 the conservative `Not Addressed` evidence tier until a reviewer creates a
 curated JSON record. Generated `CLM-<hash>` identifiers are passage references,
@@ -28,13 +32,37 @@ Source verification is not clinical review: all excerpts remain `Not Addressed`
 with provisional passage references. No reviewer-approved practical guidance
 or food-first recommendation has been added.
 
-The production service requires a `Source URL: https://ods.od.nih.gov/...` line
-and `Language: English` or `Language: Español` above the first `##` section.
-It rejects missing attribution/language or non-ODS URLs instead of indexing
-them as official evidence. The engine copies attribution to every chunk and
-indexes the sections, excluding the attribution header. Host checking cannot
-verify that arbitrary submitted text actually appears on the official page;
-source verification and qualified review are still required.
+The production service requires a `Source URL` line and `Language: English` or
+`Language: Español` above the first `##` section. Markdown source URLs must use
+HTTPS on `ods.od.nih.gov`; the explicitly scoped psyllium excerpt may use
+`medlineplus.gov`. It rejects missing attribution/language or other hosts. The
+engine copies attribution to every chunk and indexes the sections, excluding
+the attribution header. Host checking cannot verify that arbitrary submitted
+text actually appears on the official page; source verification and qualified
+review are still required.
+
+## Imported ingredient reference set
+
+The starter ingredient catalogue is enriched at
+`../catalogue/ingredient-catalogue.json`. It maps 29 ingredients to 58
+consumer and health-professional ODS fact sheets. Folic acid maps to Folate;
+the Chromium consumer and health-professional entries have differently cased
+export keys. Ingredient aliases are kept in source metadata for retrieval and
+are not inserted into verbatim source passages. Psyllium is recorded separately
+with selected MedlinePlus excerpts because it is not in this ODS export.
+
+Run `import_ingredient_sources.py` from `prototype-phase2` with the supplied ODS
+export and starter catalogue paths to regenerate the catalogue and ODS Markdown
+sources. Imported passages remain `Not Addressed`; retrieval does not approve
+or classify a claim. The 15 UNIMMAP amounts remain in the separate
+`unimmap_amount` field, pending verification against the source PDF and the
+Vitamin Angels product label. Examine mappings are marked as awaiting Sol's
+data where no ID is present.
+
+The supplied export does not include ODS source update dates. Its scrape log
+reports all 82 discovered pages completed, but that does not confirm the pages
+are current or clinically reviewed. The psyllium excerpt intentionally omits
+medication dosing and administration instructions.
 
 Restart Streamlit after changing sources to rebuild its cached index. The app
 does not automatically refresh NIH content or translate queries between

@@ -1,11 +1,13 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
+import { BrowserRouter, Link, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import { Home as HomeIcon, NotebookPen, Search, Apple, ShieldCheck, Languages } from 'lucide-react';
 import { Splash, Onboarding1, Onboarding2, Onboarding3 } from './screens/Onboarding';
 import { Home as Dashboard, ClaimInput, Processing, ClaimResults, DecisionCardDetail } from './screens/CoreApp';
 import { CompareBeforeBuy, Notebook, ConfidenceCheck, ShareScreen, FoodFirstGuidance, SafetyHighRisk, EvidenceExplainer, BilingualSample } from './screens/Secondary';
 import { UserJourneyDiagram, ArchitectureDiagram, AIDatabaseDiagram, ConversionFunnel, DemoScenarios } from './screens/Diagrams';
 import QuestProvider from './QuestProvider';
+import ODSLibrary from './screens/ODSLibrary';
+import StudySurvey from './screens/StudySurvey';
 import { useQuest } from './quest-context';
 
 const TopNav = () => {
@@ -88,6 +90,8 @@ const ReviewerSidebar = () => {
     { path: '/diagrams/ai', label: '20. AI / DB' },
     { path: '/diagrams/funnel', label: '21. Conversion Funnel' },
     { path: '/diagrams/scenarios', label: '22. Demo Scenarios' },
+    { path: '/ods-library', label: '23. NIH ODS Library' },
+    { path: '/phase-2-survey', label: '24. Phase 2 Survey (dry run)' },
   ];
 
   return (
@@ -152,6 +156,9 @@ function AppShell() {
               <Route path="/safety" element={<SafetyHighRisk />} />
               <Route path="/evidence-explainer" element={<EvidenceExplainer />} />
               <Route path="/bilingual" element={<BilingualSample />} />
+              <Route path="/ods-library" element={<ODSLibrary />} />
+              <Route path="/ods-library/:sheetId" element={<ODSLibrary />} />
+              <Route path="/phase-2-survey" element={<StudySurvey />} />
               <Route path="/diagrams" element={<DemoScenarios />} />
               <Route path="/diagrams/journey" element={<UserJourneyDiagram />} />
               <Route path="/diagrams/architecture" element={<ArchitectureDiagram />} />
@@ -163,6 +170,7 @@ function AppShell() {
             </div>
             <p className="educational-footer">{t('Educational prototype, not medical advice. No names or identifying health details.',
               'Prototipo educativo; no es consejo médico. No ingreses nombres ni datos de salud que te identifiquen.')}</p>
+            <p className="educational-footer"><Link to="/ods-library">{t('NIH ODS fact sheets', 'Hojas informativas de NIH ODS')}</Link></p>
             <div className="prototype-status">{t('Research prototype · Review pending · Not NIH-endorsed',
               'Prototipo de investigación · Revisión pendiente · Sin aval de NIH')}</div>
           </div>

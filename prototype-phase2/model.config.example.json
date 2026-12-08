@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "enabled": false,
+  "provider": null,
+  "model_id": null,
+  "credential_env_var": "SUPPLEMENTQUEST_MODEL_API_KEY",
+  "timeout_seconds": 10,
+  "max_output_tokens": 350,
+  "execution_mode": "internal_evaluation_only",
+  "allow_external_search": false,
+  "allow_tools": false,
+  "require_reviewed_ods_passages": true,
+  "fail_closed": true
+}

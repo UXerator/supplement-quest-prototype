@@ -1,0 +1,18 @@
+# ODS and bilingual review handoff
+
+**Status: awaiting qualified human review.** Official source text is not an approval to use it for automated claims. The six [consumer snapshots](../../src/ods-snapshots/) were captured from official NIH ODS browser pages on November 18, 2026. All substantive sections and ODS disclaimers are kept as text, with web navigation and original link targets omitted from the text copy. The app links to each current official original. Sources cover food-first questions (vitamin D, magnesium) and fitness claims (exercise and athletic performance) in both languages.
+
+## Invite and brief reviewers
+
+Ask the lead community partner to designate a credentialed clinical reviewer (e.g. registered dietitian or pharmacist with supplement expertise) and a qualified English–Spanish health-language reviewer. The same person can fill both roles only with appropriate qualifications for both. Have the study lead or data owner verify credentials and record their roles and conflicts of interest in a restricted location.
+
+Suggested invitation for the team to send: “Please review the bilingual SupplementQuest pilot for accuracy, safety, and plain language. For each candidate, verify the supplied ODS passage and qualifications in both languages, then confirm or reject the allowed wording, app evidence tier and scope. Please review safety notices and the survey wording independently; do not sign off on unverified translations or advice.”
+
+## Review and release
+
+1. Start from [the six candidate mappings](claim-review.csv). The candidate IDs are reserved, **not approved**. Compare the candidate wording with the exact source passage at the indicated section; select the smallest sufficient complete passage, including limits or surrounding context as necessary. Capture the official URL/anchor, source revision, exact quote, language, audience/context, limitations, and the proposed app tier. If the evidence is not adequate, reject the wording or leave it `Not Addressed`. Approve English and Spanish separately. Do not copy a tier across languages automatically.
+2. Ask the language reviewer to check terminology, plain language, qualifiers, numerical units and warning equivalence. Review the survey and consent, including adopting an appropriate validated Spanish SUS version, and check the actual mobile UI in both languages. Log findings and dated approvals with a non-personal reviewer reference. Keep names and signatures in the approved private location.
+3. Ask the clinical reviewer to validate the referral categories, ordinary and ambiguous paraphrases, medication names, numerical dose/urgency cases, and false positives and negatives. The two missed referral cases in the current evaluation are blockers. Approve public wording and emergency handling separately.
+4. After sign-off, place **only** approved exact claims and passages in the curated `claims` JSON described in [the source guide](../data/ods/README.md). Archive approval evidence, version notices and a searchable traceability table containing each displayed claim, exact source passage, scope and reviewer decision. Re-run retrieval, safety, and bilingual tests on the approved dataset. A source change invalidates prior verification until reviewed again.
+
+The full sheets are available in `/ods-library`, **not** indiscriminately indexed as answer context. Automated Decision Cards retain the existing small extractive corpus; unreviewed dosage, interactions and context-sensitive material must not become generated advice. Keep the files that record drafts and reviewer decisions outside the ingestion folder.

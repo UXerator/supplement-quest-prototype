@@ -10,6 +10,19 @@ roadmap, saved hosting choices, and readiness gates.
 See [the pitch verification matrix](pitch-verification.md) for the before/after
 audit, exact implementation changes, and remaining submission-priority gaps.
 
+### Phase 2 preparation
+
+- `/ods-library`: six complete consumer fact-sheet text copies for vitamin D,
+  magnesium, and exercise and athletic performance, in official English and
+  Spanish, with current NIH ODS links. This reference library is separate
+  from the Decision Card index. Follow the [qualified review handoff](prototype-phase2/review/REVIEW-WORKFLOW.md)
+  before adding approved claims to the answer corpus.
+- `/phase-2-survey` (Spanish: `/phase-2-survey?lang=es`): facilitator-led
+  rehearsal with pre/post measures and local response export. Use the
+  [facilitator packet](prototype-phase2/study/FACILITATOR.md); not ready for enrollment.
+- [Offline evaluation and model configuration](prototype-phase2/evaluation/README.md):
+  reproducible bilingual baseline and a disabled configuration example. No model is connected.
+
 The redesigned interface adapts to mobile and desktop instead of simulating
 a phone on desktop. It provides a visible four-step journey, accessible
 source disclosures, green/amber/slate evidence indicators, audience topic

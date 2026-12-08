@@ -3,7 +3,7 @@ import { QuestContext } from './quest-context';
 import { toggleChecklistItem } from './family-checklist';
 
 export default function QuestProvider({ children }) {
-  const [language, setLanguageState] = useState('English');
+  const [language, setLanguageState] = useState(() => new URLSearchParams(location.search).get('lang') === 'es' ? 'Español' : 'English');
   const [query, setQuery] = useState('');
   const [card, setCard] = useState(null);
   const [notebook, setNotebook] = useState([]);

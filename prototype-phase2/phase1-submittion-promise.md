@@ -92,3 +92,51 @@ The prototype will be evaluated in Phase 2 user testing against these key perfor
 - **Evidence-Aligned Choices:** $\ge 70\%$ evidence-aligned decisions in pre-purchase simulation tasks.
 - **Repeat Educational Use:** $60\%$ of users save $\ge 1$ card to notebook; $50\%$ return for repeat claim checks.
 - **System Usability Scale (SUS):** Target score $\ge 70$ with favorable trust ratings.
+
+
+
+## Rafea points 
+- Transforming
+- Food 
+- Activity
+- Food and ingredients 
+- Ingredients with health claim 
+- Activity 
+
+- App ( 2 clicks - Young Adults(18-35) Food-insecure families) - select the age group , gender (men, women(pregnent or non) , not specific) 
+   - Ingrediants ( 20 ingredients from Rafea) 
+   - Food
+   - Claims 
+
+ Young Adults(18-35)
+   - Ingrediants
+    - 20 Ingredients from ODS 
+      - Fact checked - ODS - examine db to fact check or to add extra information
+   - Claims (List of 50 claims - according to the claims around the ingredients)
+   - Food in the background 
+
+ Food-insecure family
+   - Ingrediants
+      - 20 Ingredients from ODS 
+           - Fact checked - ODS - examine db to fact check or to add extra information
+            - Information retreival from ODS
+   - Food 
+      - 20 Most poular food in usa as icons ( create face value fact check for each food) - food and ingredients (Many to many)
+         limit the list of food according to the ingredients list in our list
+   - Claims (in the background)
+
+Health Claims (Food vs health claim (1 to Many)) - we don't sovle problem or need but tell about the food benefits or claims 
+   - Muscle focus 
+   - Energy 
+   - Sleep ( it will come from examine) - Magnisium(ingredient) / herbs(food) 
+
+
+Results
+- Decision type
+   - Ingredient/ Health claim ( Youth adult)
+      - Health Claim Reviewed ( 500mg help you to sleep from magnisium)  
+      - Evidence level - face value of ODS (red , green, gray) , and evedidance level from examine to increase covarage (Not addressed, Supported , Limited)
+   - Ingredient/ Food ( food-insecure families)
+      - Food Claim (Generic- Eat orange instead of giving vitamin c supplement, eat meat instead of buy b12 supplements)
+      - Evidence level - face value of ODS (red , green, gray) , and evedidance level from examine to increase covarage  (Not addressed, Supported , Limited)
+   - Cost-aware practical guideance 

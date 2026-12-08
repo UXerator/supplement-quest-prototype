@@ -18,6 +18,9 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from evidence_classifier import EvidenceLevel
 
 
+TRUSTED_MARKDOWN_SOURCE_HOSTS = {"ods.od.nih.gov", "medlineplus.gov"}
+
+
 class ODSClaimChunk(BaseModel):
     """Data model for a single ODS fact sheet passage chunk with traceability."""
     chunk_id: str = Field(default_factory=lambda: str(uuid.uuid4()))
@@ -246,7 +249,14 @@ class ODSRAGEngine:
             self.collection.upsert(
                 ids=[record["id"] for record in records],
                 documents=[record["text"] for record in records],
-                embeddings=[_embedding(record["text"]) for record in records],
+                embeddings=[
+                    _embedding(
+                        record["text"]
+                        + " "
+                        + str(record["metadata"].get("ingredient_aliases", ""))
+                    )
+                    for record in records
+                ],
                 metadatas=[record["metadata"] for record in records],
             )
         return len(records)
@@ -294,7 +304,13 @@ class ODSRAGEngine:
             if language and metadata.get("language") not in {None, language}:
                 continue
             source_terms = set(re.findall(r"\w+", str(document).casefold()))
-            if not query_terms.issubset(source_terms):
+            alias_terms = set(
+                re.findall(
+                    r"\w+",
+                    str(metadata.get("ingredient_aliases", "")).casefold(),
+                )
+            )
+            if not query_terms.issubset(source_terms | alias_terms):
                 continue
             passages.append(
                 RetrievedPassage(
@@ -354,12 +370,21 @@ class ODSRAGEngine:
         source_url = None
         language_match = re.search(r"^Language:\s*(English|Español)\s*$", content, re.MULTILINE)
         language = language_match.group(1) if language_match else None
+        ingredient_id_match = re.search(r"^Ingredient ID:\s*(\S+)\s*$", content, re.MULTILINE)
+        ingredient_aliases_match = re.search(
+            r"^Ingredient aliases:\s*(.+)\s*$", content, re.MULTILINE
+        )
         if self.trusted_sources and (not source_url_match or not language):
             raise ValueError(f"{path} must include an official Source URL and Language header.")
         if source_url_match:
             parsed_url = HttpUrl(source_url_match.group(1))
-            if parsed_url.scheme != "https" or parsed_url.host != "ods.od.nih.gov":
-                raise ValueError(f"{path} must cite an HTTPS NIH ODS source URL.")
+            if (
+                parsed_url.scheme != "https"
+                or parsed_url.host not in TRUSTED_MARKDOWN_SOURCE_HOSTS
+            ):
+                raise ValueError(
+                    f"{path} must cite an HTTPS ODS or MedlinePlus source URL."
+                )
             source_url = str(parsed_url)
             first_section = re.search(r"^##\s+", content, re.MULTILINE)
             if first_section:
@@ -376,6 +401,12 @@ class ODSRAGEngine:
                 food_first_alternative=None,
                 index=index,
                 language=language,
+                ingredient_id=ingredient_id_match.group(1) if ingredient_id_match else None,
+                ingredient_aliases=(
+                    ingredient_aliases_match.group(1)
+                    if ingredient_aliases_match
+                    else None
+                ),
             )
             for index, chunk in enumerate(self.splitter.split_text(content))
         ]
@@ -393,6 +424,8 @@ class ODSRAGEngine:
         index: int = 0,
         claim: str | None = None,
         language: str | None = None,
+        ingredient_id: str | None = None,
+        ingredient_aliases: str | None = None,
     ) -> dict[str, Any]:
         """Normalize a source passage and its attribution for storage."""
         metadata: dict[str, str | int] = {
@@ -408,6 +441,8 @@ class ODSRAGEngine:
             ("food_first_alternative", food_first_alternative),
             ("claim", claim),
             ("language", language),
+            ("ingredient_id", ingredient_id),
+            ("ingredient_aliases", ingredient_aliases),
         ):
             if value:
                 metadata[key] = value

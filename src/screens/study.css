@@ -1,0 +1,11 @@
+.study-page { max-width: 48rem; margin-inline: auto; padding: 1.25rem 1rem 2rem; }
+.study-page p, .study-page li { line-height: 1.55; }
+.study-page li + li { margin-top: .5rem; }
+.study-banner { border-inline-start: .25rem solid #946007; background: #fff3d4; color: #382600; padding: .8rem; }
+.study-question { min-inline-size: 0; border: 1px solid var(--border-color); border-radius: .75rem; margin: 0 0 1.25rem; padding: .5rem .75rem; }
+.study-question legend { font-weight: 650; max-inline-size: 100%; }
+.study-question label, .study-consent { display: flex; align-items: center; gap: .65rem; min-height: 44px; cursor: pointer; }
+.study-consent { margin-block: .75rem; }
+.study-stop { margin-top: 1rem; }
+.study-sheet-text { white-space: pre-line; overflow-wrap: anywhere; }
+.study-source nav { display: grid; gap: .55rem; }

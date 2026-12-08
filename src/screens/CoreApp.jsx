@@ -1,63 +1,84 @@
 import { useEffect, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { Search, Loader2, ArrowRight, BookmarkPlus, Scale, Apple, ExternalLink, ShieldCheck, Lightbulb, AlertTriangle } from 'lucide-react';
+import { Search, Loader2, ArrowRight, BookmarkPlus, Scale, Apple, ExternalLink, ShieldCheck, Lightbulb, AlertTriangle, UsersRound, Dumbbell } from 'lucide-react';
 import { reviewClaim } from '../decision-api';
 import { useQuest } from '../quest-context';
-import { claimTopics } from '../claim-topics';
 import { EvidenceBadge, FamilyChecklist, JourneyProgress, PageIntro } from '../QuestUI';
 import { decisionHighlights, evidenceSummary } from '../evidence-summary';
 
 export const Home = () => {
   const navigate = useNavigate();
   const { t } = useQuest();
-  const [topicId, setTopicId] = useState('food');
-  const topic = claimTopics.find(item => item.id === topicId);
+  const [audience, setAudience] = useState('young-adults');
+  const [search, setSearch] = useState('');
+  const quickPrompts = audience === 'young-adults'
+    ? [
+      t('Sports & recovery', 'Deporte y recuperación'),
+      t('Energy claims', 'Afirmaciones sobre energía'),
+      t('Sleep claims', 'Afirmaciones sobre el sueño'),
+    ]
+    : [
+      t('Food-first options', 'Opciones basadas en alimentos'),
+      t('Food and nutrients', 'Alimentos y nutrientes'),
+      t('Budget-aware guidance', 'Orientación según el presupuesto'),
+    ];
+  function startClaim(prompt) {
+    navigate('/input', { state: { prompt } });
+  }
   return <div className="content-area">
     <section className="home-hero">
-      <p className="eyebrow">{t('Truth over hype', 'La verdad por encima del ruido')}</p>
-      <h1>{t('A little clarity.\nA more informed choice.', 'Más claridad.\nUna decisión informada.')}</h1>
-      <p>{t('Saw a supplement claim? Explore the evidence, consider your next step, and keep the facts that matter.',
-        '¿Viste una afirmación sobre suplementos? Explora la evidencia, piensa en tu próximo paso y conserva los hechos importantes.')}</p>
-      <button className="btn btn-primary" onClick={() => navigate('/input')}>
-        <Search size={20} /> {t('Check a claim', 'Consultar una afirmación')} <ArrowRight size={18} />
-      </button>
-      <p className="hero-boundary">{t('Education, not medical advice. No account needed.',
-        'Educación, no consejo médico. Sin necesidad de crear una cuenta.')}</p>
+      <p className="eyebrow">{t('SupplementQuest · Truth over hype', 'SupplementQuest · La verdad primero')}</p>
+      <h1>{t('Check a supplement claim.', 'Consulta una afirmación sobre suplementos.')}</h1>
+      <p>{t('Explore what trusted sources say, understand the limits, and choose your next step.',
+        'Explora lo que dicen las fuentes confiables, entiende sus límites y elige tu próximo paso.')}</p>
+      <form className="home-search" onSubmit={event => {
+        event.preventDefault();
+        if (search.trim()) startClaim(search.trim());
+      }}>
+        <Search size={20} aria-hidden="true" />
+        <label className="sr-only" htmlFor="home-claim-search">{t('Search supplement claims', 'Buscar afirmaciones sobre suplementos')}</label>
+        <input id="home-claim-search" value={search} maxLength={1000}
+          placeholder={t('Search a supplement claim…', 'Busca una afirmación sobre suplementos…')}
+          onChange={event => setSearch(event.target.value)} />
+        <button className="btn btn-primary" type="submit">{t('Check', 'Consultar')}</button>
+      </form>
+      <p className="hero-boundary">{t('Educational tool, not medical advice. Avoid entering personal health details.',
+        'Herramienta educativa, no consejo médico. No ingreses datos personales de salud.')}</p>
     </section>
-    <JourneyProgress step={1} />
-    <div className="home-grid">
-      <section className="card discovery-panel">
-        <div className="section-heading"><h2>{t('Start with what matters to you', 'Empieza por lo que te importa')}</h2></div>
-        <div className="topic-filters" role="group" aria-label={t('Claim topics', 'Temas de afirmaciones')}>
-          {claimTopics.map(item => <button key={item.id} className="topic-filter" aria-pressed={item.id === topicId}
-            onClick={() => setTopicId(item.id)}>{t(...item.label)}</button>)}
-        </div>
-        <p className="coverage-note">{topic.available
-          ? t('Local ODS food-source excerpts available. Claim classifications await qualified review.',
-            'Hay extractos ODS locales de alimentos. Las clasificaciones esperan revisión profesional.')
-          : t('Evidence coverage pending. You can check a claim, but this prototype will not invent an answer.',
-            'Cobertura de evidencia pendiente. Puedes consultar, pero el prototipo no inventará una respuesta.')}</p>
-        <div className="prompt-list">{topic.prompts.map(prompt => <button className="prompt-button" key={prompt[0]}
-          onClick={() => navigate('/input', { state: { prompt: t(...prompt) } })}>
-          <span>{t(...prompt)}</span><ArrowRight size={18} />
-        </button>)}</div>
-      </section>
-      <section className="card trust-panel">
-        <ShieldCheck size={28} />
-        <h2>{t('Sources first. Always.', 'Las fuentes primero. Siempre.')}</h2>
-        <p>{t('Health passages come from local NIH ODS material—not internet search or generated advice.',
-          'Los pasajes de salud provienen de material NIH ODS local, no de búsquedas web ni consejos generados.')}</p>
-        <p className="text-sm">{t('Currently: vitamin D and magnesium excerpts in English and Spanish. This prototype is not NIH-endorsed.',
-          'Actualmente: extractos de vitamina D y magnesio en inglés y español. Este prototipo no cuenta con aval de NIH.')}</p>
-        <button className="btn btn-quiet" onClick={() => navigate('/evidence-explainer')}>
-          {t('Understand the evidence labels', 'Entender las etiquetas de evidencia')} <ArrowRight size={16} />
+    <section className="audience-section" aria-labelledby="audience-title">
+      <div className="section-heading"><div><p className="eyebrow">{t('Explore by audience', 'Explora según tus intereses')}</p>
+        <h2 id="audience-title">{t('What brings you here?', '¿Qué te trae por aquí?')}</h2></div></div>
+      <div className="audience-grid">
+        <button className={`audience-card ${audience === 'young-adults' ? 'selected' : ''}`}
+          aria-pressed={audience === 'young-adults'} onClick={() => setAudience('young-adults')}>
+          <span className="audience-icon"><Dumbbell size={30} aria-hidden="true" /></span>
+          <span><strong>{t('Young adults · 18–35', 'Jóvenes · 18–35')}</strong>
+            <small>{t('Fitness, energy, sleep, and online wellness claims', 'Deporte, energía, sueño y afirmaciones de bienestar')}</small></span>
         </button>
-      </section>
-    </div>
+        <button className={`audience-card ${audience === 'families' ? 'selected' : ''}`}
+          aria-pressed={audience === 'families'} onClick={() => setAudience('families')}>
+          <span className="audience-icon"><UsersRound size={30} aria-hidden="true" /></span>
+          <span><strong>{t('Families & food budgets', 'Familias y presupuesto de alimentos')}</strong>
+            <small>{t('Explore food sources and practical, cost-aware information', 'Explora alimentos y orientación práctica considerando el costo')}</small></span>
+        </button>
+      </div>
+      <p className="audience-note">{audience === 'families'
+        ? t('Food information is general and does not assess diet adequacy or recommend purchases.',
+          'La información alimentaria es general; no evalúa una dieta ni recomienda compras.')
+        : t('Claims are checked against available local evidence. Missing evidence is shown clearly.',
+          'Las afirmaciones se comparan con la evidencia local disponible. Las lagunas se indican claramente.')}</p>
+    </section>
+    <section className="card discovery-panel">
+      <div className="section-heading"><h2>{t('Popular topics', 'Temas frecuentes')}</h2></div>
+      <div className="quick-topic-grid">{quickPrompts.map(prompt => <button className="prompt-button" key={prompt}
+        onClick={() => startClaim(prompt)}><span>{prompt}</span><ArrowRight size={18} /></button>)}</div>
+      <p className="coverage-note">{t('Evidence classifications and personal recommendations are not inferred. All current imported passages remain unreviewed.',
+        'No se infieren clasificaciones ni recomendaciones personales. Los pasajes importados aún no tienen revisión clínica.')}</p>
+    </section>
     <div className="tool-grid">
       {[
-        { path: '/food-first', Icon: Apple, title: t('Food before shopping', 'Alimentos antes de comprar'),
-          text: t('Explore sources and a family checklist.', 'Explora fuentes y una lista para la familia.') },
+        { path: '/food-first', Icon: Apple, title: t('Explore foods', 'Explorar alimentos'),
+          text: t('Search USDA FoodData Central nutrient records.', 'Busca datos nutricionales de USDA FoodData Central.') },
         { path: '/compare', Icon: Scale, title: t('Compare the evidence', 'Compara la evidencia'),
           text: t('Two questions. No brand rankings.', 'Dos preguntas. Sin clasificar marcas.') },
         { path: '/notebook', Icon: BookmarkPlus, title: t('Your learning notebook', 'Tu cuaderno de aprendizaje'),
@@ -65,6 +86,15 @@ export const Home = () => {
       ].map(tool => <button className="tool-card" key={tool.path} onClick={() => navigate(tool.path)}>
         <tool.Icon size={24} /><strong>{tool.title}</strong><span>{tool.text}</span><ArrowRight size={18} />
       </button>)}
+    </div>
+    <div className="card trust-panel">
+      <ShieldCheck size={28} />
+      <h2>{t('Sources first. Always.', 'Las fuentes primero. Siempre.')}</h2>
+      <p>{t('Health evidence comes from cited source material. Food search uses the USDA FoodData Central API.',
+        'La evidencia de salud proviene de fuentes citadas. La búsqueda de alimentos usa la API USDA FoodData Central.')}</p>
+      <button className="btn btn-quiet" onClick={() => navigate('/evidence-explainer')}>
+        {t('Understand evidence labels', 'Entender las etiquetas de evidencia')} <ArrowRight size={16} />
+      </button>
     </div>
     <button className="btn btn-quiet" onClick={() => navigate('/onboarding/1')}>
       {t('New here? See how it works', '¿Primera vez? Mira cómo funciona')}

@@ -7,13 +7,14 @@ from contextlib import asynccontextmanager
 from collections.abc import AsyncIterator
 import os
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from decision_card import DecisionCard
 from decision_service import SupplementQuestService
+from food_data_central import FoodDataUnavailable, search_foods
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data" / "ods"
@@ -68,6 +69,17 @@ def create_decision(request: DecisionRequest) -> DecisionCard:
     if not request.query.strip():
         raise HTTPException(status_code=422, detail="Query must not be empty.")
     return get_service().review(request.query, request.language)
+
+
+@app.get("/api/foods/search")
+def search_food_data(q: str = Query(min_length=1, max_length=100)) -> dict[str, object]:
+    """Search USDA FoodData Central without exposing its API key to the browser."""
+    try:
+        return search_foods(q)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    except FoodDataUnavailable as error:
+        raise HTTPException(status_code=503, detail=str(error)) from error
 
 
 if (FRONTEND_DIR / "assets").is_dir():

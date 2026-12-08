@@ -1,0 +1,8 @@
+[
+  {"id":"vitamin-d-en","language":"English","title":"Vitamin D","url":"https://ods.od.nih.gov/factsheets/VitaminD-Consumer/"},
+  {"id":"vitamin-d-es","language":"Español","title":"Vitamina D","url":"https://ods.od.nih.gov/factsheets/VitaminD-DatosEnEspanol/"},
+  {"id":"magnesium-en","language":"English","title":"Magnesium","url":"https://ods.od.nih.gov/factsheets/Magnesium-Consumer/"},
+  {"id":"magnesium-es","language":"Español","title":"Magnesio","url":"https://ods.od.nih.gov/factsheets/Magnesium-DatosEnEspanol/"},
+  {"id":"sports-en","language":"English","title":"Dietary Supplements for Exercise and Athletic Performance","url":"https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/"},
+  {"id":"sports-es","language":"Español","title":"Suplementos dietéticos para mejorar el ejercicio y el rendimiento físico","url":"https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-DatosEnEspanol/"}
+]

@@ -1,0 +1,1350 @@
+{
+  "schema_version": "1.0.0",
+  "status": "source_mapped_claim_review_pending",
+  "sources": {
+    "unimmap": {
+      "publisher": "WHO",
+      "year": 2020,
+      "isbn": "9789240007789",
+      "location": "Box 2, printed p. 8",
+      "url": "https://iris.who.int/bitstream/handle/10665/333561/9789240007789-eng.pdf?sequence=1#page=18"
+    },
+    "pregnancy": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/",
+    "counselling": "https://vitaminangels.org/program-partners/us/resources/",
+    "food": "https://fdc.nal.usda.gov/download-datasets/",
+    "labels": "https://dsld.od.nih.gov/api-guide",
+    "licensing": "https://examine.com/api-requests/"
+  },
+  "notes": [
+    "Formula amounts are distinct from dietary intake targets, upper limits and study doses.",
+    "Preserve chemical form, nutrient basis and units. Folic acid mass is distinct from dietary folate equivalents.",
+    "Confirm the Vitamin Angels product label before publishing product-specific amounts."
+  ],
+  "ingredients": [
+    {
+      "id": "vitamin-a",
+      "name": "Vitamin A",
+      "priority": "unimmap_core",
+      "unimmap_amount": {
+        "value": 800,
+        "unit": "mcg",
+        "source_id": "unimmap"
+      },
+      "reference_url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "unimmap_amount_review_status": "Retained from the starter catalogue; verify against the source PDF and Vitamin Angels product label before publication.",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "VitaminA"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Vitamin A and Carotenoids",
+            "url": "https://ods.od.nih.gov/factsheets/VitaminA-Consumer",
+            "entry_key": "VitaminA",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:52:35.341423",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/vitamin-a-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Vitamin A and Carotenoids",
+            "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional",
+            "entry_key": "VitaminA",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:52:38.274651",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/vitamin-a-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "vitamin-d",
+      "name": "Vitamin D",
+      "priority": "unimmap_core",
+      "unimmap_amount": {
+        "value": 200,
+        "unit": "IU",
+        "source_id": "unimmap"
+      },
+      "reference_url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "unimmap_amount_review_status": "Retained from the starter catalogue; verify against the source PDF and Vitamin Angels product label before publication.",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "VitaminD"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Vitamin D",
+            "url": "https://ods.od.nih.gov/factsheets/VitaminD-Consumer",
+            "entry_key": "VitaminD",
+            "section_count": 14,
+            "scraped_at": "2026-01-26T15:53:53.946955",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/vitamin-d-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Vitamin D",
+            "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional",
+            "entry_key": "VitaminD",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:53:57.017587",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/vitamin-d-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "vitamin-e",
+      "name": "Vitamin E",
+      "priority": "unimmap_core",
+      "unimmap_amount": {
+        "value": 10,
+        "unit": "mg",
+        "source_id": "unimmap"
+      },
+      "reference_url": "https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "unimmap_amount_review_status": "Retained from the starter catalogue; verify against the source PDF and Vitamin Angels product label before publication.",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "VitaminE"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Vitamin E",
+            "url": "https://ods.od.nih.gov/factsheets/VitaminE-Consumer",
+            "entry_key": "VitaminE",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:52:24.778748",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/vitamin-e-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Vitamin E",
+            "url": "https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional",
+            "entry_key": "VitaminE",
+            "section_count": 12,
+            "scraped_at": "2026-01-26T15:52:27.688707",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/vitamin-e-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "niacin",
+      "name": "Niacin",
+      "priority": "unimmap_core",
+      "unimmap_amount": {
+        "value": 18,
+        "unit": "mg",
+        "source_id": "unimmap"
+      },
+      "reference_url": "https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "unimmap_amount_review_status": "Retained from the starter catalogue; verify against the source PDF and Vitamin Angels product label before publication.",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "Niacin"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Niacin",
+            "url": "https://ods.od.nih.gov/factsheets/Niacin-Consumer",
+            "entry_key": "Niacin",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:55:04.427159",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/niacin-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Niacin",
+            "url": "https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional",
+            "entry_key": "Niacin",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:55:07.165015",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/niacin-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "folic-acid",
+      "name": "Folic acid",
+      "priority": "unimmap_core",
+      "unimmap_amount": {
+        "value": 400,
+        "unit": "mcg",
+        "source_id": "unimmap"
+      },
+      "reference_url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "unimmap_amount_review_status": "Retained from the starter catalogue; verify against the source PDF and Vitamin Angels product label before publication.",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "Folate"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Folate",
+            "url": "https://ods.od.nih.gov/factsheets/Folate-Consumer",
+            "entry_key": "Folate",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:54:13.472117",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/folic-acid-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Folate",
+            "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional",
+            "entry_key": "Folate",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:54:16.517993",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/folic-acid-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "vitamin-b1",
+      "name": "Vitamin B1",
+      "priority": "unimmap_core",
+      "unimmap_amount": {
+        "value": 1.4,
+        "unit": "mg",
+        "source_id": "unimmap"
+      },
+      "reference_url": "https://ods.od.nih.gov/factsheets/Thiamin-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "unimmap_amount_review_status": "Retained from the starter catalogue; verify against the source PDF and Vitamin Angels product label before publication.",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "Thiamin"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Thiamin",
+            "url": "https://ods.od.nih.gov/factsheets/Thiamin-Consumer",
+            "entry_key": "Thiamin",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:52:56.193455",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/vitamin-b1-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Thiamin",
+            "url": "https://ods.od.nih.gov/factsheets/Thiamin-HealthProfessional",
+            "entry_key": "Thiamin",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:52:58.852698",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/vitamin-b1-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "vitamin-b2",
+      "name": "Vitamin B2",
+      "priority": "unimmap_core",
+      "unimmap_amount": {
+        "value": 1.4,
+        "unit": "mg",
+        "source_id": "unimmap"
+      },
+      "reference_url": "https://ods.od.nih.gov/factsheets/Riboflavin-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "unimmap_amount_review_status": "Retained from the starter catalogue; verify against the source PDF and Vitamin Angels product label before publication.",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "Riboflavin"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Riboflavin",
+            "url": "https://ods.od.nih.gov/factsheets/Riboflavin-Consumer",
+            "entry_key": "Riboflavin",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:55:44.095025",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/vitamin-b2-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Riboflavin",
+            "url": "https://ods.od.nih.gov/factsheets/Riboflavin-HealthProfessional",
+            "entry_key": "Riboflavin",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:55:46.825602",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/vitamin-b2-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "vitamin-b6",
+      "name": "Vitamin B6",
+      "priority": "unimmap_core",
+      "unimmap_amount": {
+        "value": 1.9,
+        "unit": "mg",
+        "source_id": "unimmap"
+      },
+      "reference_url": "https://ods.od.nih.gov/factsheets/VitaminB6-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "unimmap_amount_review_status": "Retained from the starter catalogue; verify against the source PDF and Vitamin Angels product label before publication.",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "VitaminB6"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Vitamin B6",
+            "url": "https://ods.od.nih.gov/factsheets/VitaminB6-Consumer",
+            "entry_key": "VitaminB6",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:53:06.835507",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/vitamin-b6-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Vitamin B6",
+            "url": "https://ods.od.nih.gov/factsheets/VitaminB6-HealthProfessional",
+            "entry_key": "VitaminB6",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:53:09.725830",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/vitamin-b6-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "vitamin-b12",
+      "name": "Vitamin B12",
+      "priority": "unimmap_core",
+      "unimmap_amount": {
+        "value": 2.6,
+        "unit": "mcg",
+        "source_id": "unimmap"
+      },
+      "reference_url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "unimmap_amount_review_status": "Retained from the starter catalogue; verify against the source PDF and Vitamin Angels product label before publication.",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "VitaminB12"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Vitamin B12",
+            "url": "https://ods.od.nih.gov/factsheets/VitaminB12-Consumer",
+            "entry_key": "VitaminB12",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:53:01.398523",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/vitamin-b12-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Vitamin B12",
+            "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional",
+            "entry_key": "VitaminB12",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:53:04.260863",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/vitamin-b12-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "vitamin-c",
+      "name": "Vitamin C",
+      "priority": "unimmap_core",
+      "unimmap_amount": {
+        "value": 70,
+        "unit": "mg",
+        "source_id": "unimmap"
+      },
+      "reference_url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "unimmap_amount_review_status": "Retained from the starter catalogue; verify against the source PDF and Vitamin Angels product label before publication.",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "VitaminC"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Vitamin C",
+            "url": "https://ods.od.nih.gov/factsheets/VitaminC-Consumer",
+            "entry_key": "VitaminC",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:52:18.974913",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/vitamin-c-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Vitamin C",
+            "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional",
+            "entry_key": "VitaminC",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:52:22.257197",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/vitamin-c-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "zinc",
+      "name": "Zinc",
+      "priority": "unimmap_core",
+      "unimmap_amount": {
+        "value": 15,
+        "unit": "mg",
+        "source_id": "unimmap"
+      },
+      "reference_url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "unimmap_amount_review_status": "Retained from the starter catalogue; verify against the source PDF and Vitamin Angels product label before publication.",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "Zinc"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Zinc",
+            "url": "https://ods.od.nih.gov/factsheets/Zinc-Consumer",
+            "entry_key": "Zinc",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:55:57.510900",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/zinc-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Zinc",
+            "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional",
+            "entry_key": "Zinc",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:56:00.507333",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/zinc-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "iron",
+      "name": "Iron",
+      "priority": "unimmap_core",
+      "unimmap_amount": {
+        "value": 30,
+        "unit": "mg",
+        "source_id": "unimmap"
+      },
+      "reference_url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "unimmap_amount_review_status": "Retained from the starter catalogue; verify against the source PDF and Vitamin Angels product label before publication.",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "Iron"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Iron",
+            "url": "https://ods.od.nih.gov/factsheets/Iron-Consumer",
+            "entry_key": "Iron",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:54:31.200779",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/iron-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Iron",
+            "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional",
+            "entry_key": "Iron",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:54:33.896659",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/iron-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "selenium",
+      "name": "Selenium",
+      "priority": "unimmap_core",
+      "unimmap_amount": {
+        "value": 65,
+        "unit": "mcg",
+        "source_id": "unimmap"
+      },
+      "reference_url": "https://ods.od.nih.gov/factsheets/Selenium-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "unimmap_amount_review_status": "Retained from the starter catalogue; verify against the source PDF and Vitamin Angels product label before publication.",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "Selenium"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Selenium",
+            "url": "https://ods.od.nih.gov/factsheets/Selenium-Consumer",
+            "entry_key": "Selenium",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:55:49.450453",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/selenium-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Selenium",
+            "url": "https://ods.od.nih.gov/factsheets/Selenium-HealthProfessional",
+            "entry_key": "Selenium",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:55:52.224757",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/selenium-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "copper",
+      "name": "Copper",
+      "priority": "unimmap_core",
+      "unimmap_amount": {
+        "value": 2,
+        "unit": "mg",
+        "source_id": "unimmap"
+      },
+      "reference_url": "https://ods.od.nih.gov/factsheets/Copper-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "unimmap_amount_review_status": "Retained from the starter catalogue; verify against the source PDF and Vitamin Angels product label before publication.",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "Copper"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Copper",
+            "url": "https://ods.od.nih.gov/factsheets/Copper-Consumer",
+            "entry_key": "Copper",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:53:33.988429",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/copper-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Copper",
+            "url": "https://ods.od.nih.gov/factsheets/Copper-HealthProfessional",
+            "entry_key": "Copper",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:53:36.662994",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/copper-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "iodine",
+      "name": "Iodine",
+      "priority": "unimmap_core",
+      "unimmap_amount": {
+        "value": 150,
+        "unit": "mcg",
+        "source_id": "unimmap"
+      },
+      "reference_url": "https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "unimmap_amount_review_status": "Retained from the starter catalogue; verify against the source PDF and Vitamin Angels product label before publication.",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "Iodine"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Iodine",
+            "url": "https://ods.od.nih.gov/factsheets/Iodine-Consumer",
+            "entry_key": "Iodine",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:54:25.654706",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/iodine-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Iodine",
+            "url": "https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional",
+            "entry_key": "Iodine",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:54:28.614908",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/iodine-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "calcium",
+      "name": "Calcium",
+      "priority": "next",
+      "unimmap_amount": null,
+      "reference_url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "Calcium"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Calcium",
+            "url": "https://ods.od.nih.gov/factsheets/Calcium-Consumer",
+            "entry_key": "Calcium",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:53:12.384951",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/calcium-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Calcium",
+            "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional",
+            "entry_key": "Calcium",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:53:15.425263",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/calcium-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "choline",
+      "name": "Choline",
+      "priority": "next",
+      "unimmap_amount": null,
+      "reference_url": "https://ods.od.nih.gov/factsheets/Choline-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "Choline"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Choline",
+            "url": "https://ods.od.nih.gov/factsheets/Choline-Consumer",
+            "entry_key": "Choline",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:53:23.368866",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/choline-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Choline",
+            "url": "https://ods.od.nih.gov/factsheets/Choline-HealthProfessional",
+            "entry_key": "Choline",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:53:26.093097",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/choline-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "omega-3-fatty-acids",
+      "name": "Omega-3 fatty acids",
+      "priority": "next",
+      "unimmap_amount": null,
+      "reference_url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+      "examine_id": null,
+      "mapping_note": "Map DHA, EPA and ALA individually.",
+      "examine_mapping_status": "awaiting_sol_json",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "Omega3FattyAcids"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Omega-3 Fatty Acids",
+            "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-Consumer",
+            "entry_key": "Omega3FattyAcids",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:55:09.758094",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/omega-3-fatty-acids-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Omega-3 Fatty Acids",
+            "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional",
+            "entry_key": "Omega3FattyAcids",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:55:12.722046",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/omega-3-fatty-acids-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "magnesium",
+      "name": "Magnesium",
+      "priority": "next",
+      "unimmap_amount": null,
+      "reference_url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "Magnesium"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Magnesium",
+            "url": "https://ods.od.nih.gov/factsheets/Magnesium-Consumer",
+            "entry_key": "Magnesium",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:54:42.245693",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/magnesium-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Magnesium",
+            "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional",
+            "entry_key": "Magnesium",
+            "section_count": 14,
+            "scraped_at": "2026-01-26T15:54:45.004414",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/magnesium-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "vitamin-k",
+      "name": "Vitamin K",
+      "priority": "reference",
+      "unimmap_amount": null,
+      "reference_url": "https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "VitaminK"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Vitamin K",
+            "url": "https://ods.od.nih.gov/factsheets/VitaminK-Consumer",
+            "entry_key": "VitaminK",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:54:36.788020",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/vitamin-k-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Vitamin K",
+            "url": "https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional",
+            "entry_key": "VitaminK",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:54:39.463788",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/vitamin-k-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "biotin",
+      "name": "Biotin",
+      "priority": "reference",
+      "unimmap_amount": null,
+      "reference_url": "https://ods.od.nih.gov/factsheets/Biotin-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "Biotin"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Biotin",
+            "url": "https://ods.od.nih.gov/factsheets/Biotin-Consumer",
+            "entry_key": "Biotin",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:52:40.804969",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/biotin-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Biotin",
+            "url": "https://ods.od.nih.gov/factsheets/Biotin-HealthProfessional",
+            "entry_key": "Biotin",
+            "section_count": 14,
+            "scraped_at": "2026-01-26T15:52:43.386683",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/biotin-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "pantothenic-acid",
+      "name": "Pantothenic acid",
+      "priority": "reference",
+      "unimmap_amount": null,
+      "reference_url": "https://ods.od.nih.gov/factsheets/PantothenicAcid-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "PantothenicAcid"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Pantothenic Acid",
+            "url": "https://ods.od.nih.gov/factsheets/PantothenicAcid-Consumer",
+            "entry_key": "PantothenicAcid",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:55:15.308627",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/pantothenic-acid-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Pantothenic Acid",
+            "url": "https://ods.od.nih.gov/factsheets/PantothenicAcid-HealthProfessional",
+            "entry_key": "PantothenicAcid",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:55:18.204202",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/pantothenic-acid-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "potassium",
+      "name": "Potassium",
+      "priority": "reference",
+      "unimmap_amount": null,
+      "reference_url": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "Potassium"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Potassium",
+            "url": "https://ods.od.nih.gov/factsheets/Potassium-Consumer",
+            "entry_key": "Potassium",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:55:26.763079",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/potassium-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Potassium",
+            "url": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional",
+            "entry_key": "Potassium",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:55:29.540676",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/potassium-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "phosphorus",
+      "name": "Phosphorus",
+      "priority": "reference",
+      "unimmap_amount": null,
+      "reference_url": "https://ods.od.nih.gov/factsheets/Phosphorus-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "Phosphorus"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Phosphorus",
+            "url": "https://ods.od.nih.gov/factsheets/Phosphorus-Consumer",
+            "entry_key": "Phosphorus",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:55:21.090259",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/phosphorus-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Phosphorus",
+            "url": "https://ods.od.nih.gov/factsheets/Phosphorus-HealthProfessional",
+            "entry_key": "Phosphorus",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:55:24.034412",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/phosphorus-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "manganese",
+      "name": "Manganese",
+      "priority": "reference",
+      "unimmap_amount": null,
+      "reference_url": "https://ods.od.nih.gov/factsheets/Manganese-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "Manganese"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Manganese",
+            "url": "https://ods.od.nih.gov/factsheets/Manganese-Consumer",
+            "entry_key": "Manganese",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:54:47.633449",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/manganese-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Manganese",
+            "url": "https://ods.od.nih.gov/factsheets/Manganese-HealthProfessional",
+            "entry_key": "Manganese",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:54:50.323430",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/manganese-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "molybdenum",
+      "name": "Molybdenum",
+      "priority": "reference",
+      "unimmap_amount": null,
+      "reference_url": "https://ods.od.nih.gov/factsheets/Molybdenum-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "Molybdenum"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Molybdenum",
+            "url": "https://ods.od.nih.gov/factsheets/Molybdenum-Consumer",
+            "entry_key": "Molybdenum",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:54:53.162631",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/molybdenum-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Molybdenum",
+            "url": "https://ods.od.nih.gov/factsheets/Molybdenum-HealthProfessional",
+            "entry_key": "Molybdenum",
+            "section_count": 13,
+            "scraped_at": "2026-01-26T15:54:55.875641",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/molybdenum-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "chromium",
+      "name": "Chromium",
+      "priority": "reference",
+      "unimmap_amount": null,
+      "reference_url": "https://ods.od.nih.gov/factsheets/Chromium-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "chromium",
+          "Chromium"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Chromium",
+            "url": "https://ods.od.nih.gov/factsheets/chromium-Consumer",
+            "entry_key": "chromium",
+            "section_count": 11,
+            "scraped_at": "2026-01-26T15:53:28.772019",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/chromium-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Chromium",
+            "url": "https://ods.od.nih.gov/factsheets/Chromium-HealthProfessional",
+            "entry_key": "Chromium",
+            "section_count": 12,
+            "scraped_at": "2026-01-26T15:53:31.441534",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/chromium-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "fluoride",
+      "name": "Fluoride",
+      "priority": "reference",
+      "unimmap_amount": null,
+      "reference_url": "https://ods.od.nih.gov/factsheets/Fluoride-HealthProfessional/",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "Fluoride"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Fluoride",
+            "url": "https://ods.od.nih.gov/factsheets/Fluoride-Consumer",
+            "entry_key": "Fluoride",
+            "section_count": 12,
+            "scraped_at": "2026-01-26T15:54:07.986720",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/fluoride-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Fluoride",
+            "url": "https://ods.od.nih.gov/factsheets/Fluoride-HealthProfessional",
+            "entry_key": "Fluoride",
+            "section_count": 11,
+            "scraped_at": "2026-01-26T15:54:10.852400",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/fluoride-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "probiotics",
+      "name": "Probiotics",
+      "priority": "reference",
+      "unimmap_amount": null,
+      "reference_url": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
+      "examine_id": null,
+      "mapping_note": "Map evidence by genus, species and strain.",
+      "examine_mapping_status": "awaiting_sol_json",
+      "ods_mapping": {
+        "status": "source_mapped_claim_review_pending",
+        "entry_keys": [
+          "Probiotics"
+        ],
+        "sources": [
+          {
+            "version": "Consumer",
+            "title": "Probiotics",
+            "url": "https://ods.od.nih.gov/factsheets/Probiotics-Consumer",
+            "entry_key": "Probiotics",
+            "section_count": 9,
+            "scraped_at": "2026-01-26T15:55:38.412944",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/probiotics-consumer.md"
+          },
+          {
+            "version": "HealthProfessional",
+            "title": "Probiotics",
+            "url": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional",
+            "entry_key": "Probiotics",
+            "section_count": 8,
+            "scraped_at": "2026-01-26T15:55:41.198847",
+            "source_updated": null,
+            "local_file": "ods/ingredient-factsheets/probiotics-healthprofessional.md"
+          }
+        ],
+        "available_versions": [
+          "Consumer",
+          "HealthProfessional"
+        ],
+        "missing_versions": []
+      }
+    },
+    {
+      "id": "psyllium",
+      "name": "Psyllium",
+      "priority": "reference",
+      "unimmap_amount": null,
+      "reference_url": "https://medlineplus.gov/druginfo/meds/a601104.html",
+      "examine_id": null,
+      "examine_mapping_status": "awaiting_sol_json",
+      "ods_mapping": {
+        "status": "not_in_ods_export",
+        "entry_keys": [],
+        "sources": [],
+        "external_reference": {
+          "publisher": "MedlinePlus",
+          "url": "https://medlineplus.gov/druginfo/meds/a601104.html",
+          "index_status": "selected excerpts; claim review pending"
+        }
+      }
+    }
+  ],
+  "ods_export": {
+    "publisher": "NIH Office of Dietary Supplements",
+    "source_url": "https://ods.od.nih.gov/factsheets/list-all/",
+    "scraped_at": "2026-01-26T15:56:02.060640",
+    "mapped_ingredient_count": 29,
+    "ods_uncovered_ingredient_ids": [
+      "psyllium"
+    ],
+    "all_claims_evidence_status": "Not Addressed until qualified claim review"
+  }
+}

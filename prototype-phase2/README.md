@@ -28,6 +28,21 @@ See [data/ods/README.md](data/ods/README.md) for the supported JSON format.
 The first launch creates a local `.chroma/` index. The UI notebook is held in
 the browser session only and is not sent to an external service.
 
+The supplied 30-ingredient catalogue and ODS export can be imported with
+`import_ingredient_sources.py` from this directory. Pass `--ods-export` and
+`--catalogue` paths to the provided JSON files; generated Markdown sources and
+the enriched catalogue are written under `data/` by default. This imports 29
+ODS ingredient mappings and the separately sourced psyllium excerpt. All
+passages remain unreviewed (`Not Addressed`) until qualified claim review.
+
+Food search uses the USDA FoodData Central API through the FastAPI backend.
+Request a data.gov key and set `FDC_API_KEY` in the backend process environment
+before launch (PowerShell: `$env:FDC_API_KEY = "your-key"`). The key is not
+sent to the browser or committed. Search is limited to Foundation, SR Legacy,
+and Survey (FNDDS) records; it is not a US food-popularity ranking. If the key
+is missing or USDA is unavailable, the UI reports that state rather than
+showing sample results. See the [official API guide](https://fdc.nal.usda.gov/api-guide/).
+
 ## FastAPI backend and mobile interface
 
 With the same virtual environment and working directory:

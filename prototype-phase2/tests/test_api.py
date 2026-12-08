@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 
 import api
 from decision_service import SupplementQuestService
+from food_data_central import FoodDataUnavailable
 
 
 class MobileAPITests(unittest.TestCase):
@@ -41,11 +42,28 @@ class MobileAPITests(unittest.TestCase):
                     )
                     self.assertEqual(client.get("/api/unknown").status_code, 404)
                     self.assertEqual(client.get("/assets/missing.js").status_code, 404)
+                    self.assertEqual(client.get("/api/foods/search").status_code, 422)
                     service.rag_engine.retrieve.side_effect = RuntimeError("Index unavailable")
                     self.assertEqual(client.post("/api/decision", json={
                         "query": "What foods provide magnesium?",
                     }).status_code, 500)
                 service.rag_engine.close.assert_called_once()
+
+    def test_food_search_uses_server_configured_usda_client(self) -> None:
+        result = {
+            "source": "https://fdc.nal.usda.gov/",
+            "foods": [{"fdc_id": 1, "description": "Beans", "nutrients": []}],
+        }
+        with patch.object(api, "search_foods", return_value=result) as search:
+            client = TestClient(api.app)
+            response = client.get("/api/foods/search", params={"q": "beans"})
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.json(), result)
+            search.assert_called_once_with("beans")
+
+        with patch.object(api, "search_foods", side_effect=FoodDataUnavailable("API key missing")):
+            response = TestClient(api.app).get("/api/foods/search", params={"q": "beans"})
+            self.assertEqual(response.status_code, 503)
 
     def test_client_side_routes_serve_only_the_built_app(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

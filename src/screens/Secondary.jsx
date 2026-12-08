@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { AlertTriangle, Download, Share2, NotebookPen, ArrowRight, Apple, Scale } from 'lucide-react';
 import { useQuest } from '../quest-context';
 import { reviewClaim } from '../decision-api';
+import { searchFoods } from '../food-data-api';
 import { CardEvidence } from './CoreApp';
 import { EvidenceBadge, FamilyChecklist, JourneyProgress, PageIntro } from '../QuestUI';
 import { checklistCount } from '../family-checklist';
@@ -214,18 +215,96 @@ export const ShareScreen = () => {
 
 export const FoodFirstGuidance = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { card, t } = useQuest();
+  const [query, setQuery] = useState(location.state?.foodQuery ?? '');
+  const [foods, setFoods] = useState([]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [searched, setSearched] = useState(false);
+  const activeRequest = useRef(null);
+  useEffect(() => () => activeRequest.current?.abort(), []);
+  async function searchFood(event) {
+    event.preventDefault();
+    const cleanQuery = query.trim();
+    if (!cleanQuery) { setFoods([]); setError('empty'); return; }
+    activeRequest.current?.abort();
+    const controller = new AbortController();
+    activeRequest.current = controller;
+    setBusy(true);
+    setSearched(false);
+    setFoods([]);
+    setError('');
+    try {
+      const result = await searchFoods(cleanQuery, controller.signal);
+      if (activeRequest.current === controller) {
+        setFoods(result.foods);
+        setSearched(true);
+      }
+    } catch (requestError) {
+      if (requestError.name !== 'AbortError' && activeRequest.current === controller) {
+        setError(requestError.message || 'service');
+      }
+    } finally {
+      if (activeRequest.current === controller) {
+        activeRequest.current = null;
+        setBusy(false);
+      }
+    }
+  }
+  const errorMessage = error === 'empty'
+    ? t('Enter a food name to search.', 'Escribe el nombre de un alimento para buscar.')
+    : error.toLowerCase().includes('key is not configured')
+      ? t('Food search is not configured yet. The server needs a FoodData Central API key.',
+        'La búsqueda no está configurada. El servidor necesita una clave API de FoodData Central.')
+      : t('USDA food search is unavailable right now. Try again later.', 'La búsqueda de alimentos de USDA no está disponible. Inténtalo más tarde.');
   return <div className="content-area">
     <PageIntro eyebrow={t('Practical choices, without pressure', 'Decisiones prácticas, sin presión')}
-      title={t('Food first. Budget in mind.', 'Alimentos primero. Sin olvidar el presupuesto.')}>
-      <p>{t('Explore foods mentioned by ODS, then use the checklist to plan a conversation—not diagnose a deficiency.',
-        'Explora alimentos mencionados por ODS y usa la lista para planificar una conversación, no diagnosticar una deficiencia.')}</p>
+      title={t('Explore food information.', 'Explora información sobre alimentos.')}>
+      <p>{t('Search USDA FoodData Central for food records and reported nutrients. This is general composition data—not a popularity ranking, dietary assessment, or supplement recommendation.',
+        'Busca registros de alimentos y nutrientes en USDA FoodData Central. Son datos generales, no una clasificación de popularidad, evaluación dietética ni recomendación de suplementos.')}</p>
     </PageIntro>
     <div className="food-layout">
       <section>
-        <div className="card"><Apple size={26} /><h2>{t('Explore an official food source', 'Explora una fuente oficial de alimentos')}</h2>
+        <div className="card food-search-card"><Apple size={26} /><h2>{t('Search USDA food records', 'Buscar registros de alimentos de USDA')}</h2>
           <p>{t('This app cannot tell whether your diet meets nutrient needs or whether you should buy a supplement.',
             'La app no puede determinar si tu dieta cubre tus necesidades ni si debes comprar un suplemento.')}</p>
+          <form onSubmit={searchFood}>
+            <label htmlFor="food-search">{t('Food name', 'Nombre del alimento')}</label>
+            <div className="food-search-row">
+              <input id="food-search" className="input-field" value={query} maxLength={100}
+                placeholder={t('For example: black beans', 'Por ejemplo: frijoles negros')}
+                onChange={event => setQuery(event.target.value)} />
+              <button className="btn btn-primary" type="submit" disabled={busy}>
+                {busy ? t('Searching…', 'Buscando…') : t('Search', 'Buscar')}
+              </button>
+            </div>
+            <p className="field-help">{t('Search only for food names. Requests go to USDA FoodData Central through this app’s server.',
+              'Busca solo nombres de alimentos. Las solicitudes se envían a USDA FoodData Central a través del servidor de esta app.')}</p>
+          </form>
+          {error && <p className="form-error" role="alert">{errorMessage}</p>}
+          {busy && <p role="status">{t('Searching USDA FoodData Central…', 'Buscando en USDA FoodData Central…')}</p>}
+          {foods.length > 0 && <div className="food-results" aria-live="polite">
+            <h3>{t('Matching USDA records', 'Registros coincidentes de USDA')}</h3>
+            {foods.map(food => <article className="food-result-card" key={food.fdc_id}>
+              <div><h4>{food.description}</h4>
+                <p className="field-help">{food.data_type} · FDC ID {food.fdc_id}</p></div>
+              {food.nutrients.length > 0
+                ? <ul className="food-nutrient-list">{food.nutrients.slice(0, 6).map((nutrient, index) =>
+                  <li key={`${nutrient.name}-${index}`}><span>{nutrient.name}</span>
+                    <strong>{nutrient.amount} {nutrient.unit}</strong></li>)}</ul>
+                : <p className="field-help">{t('This search result did not include nutrient details.', 'Este resultado no incluye detalles de nutrientes.')}</p>}
+              <a className="source-link" href={`https://fdc.nal.usda.gov/food-details/${food.fdc_id}/nutrients`}
+                target="_blank" rel="noopener noreferrer">
+                {t('View USDA record', 'Ver registro de USDA')} <ArrowRight size={16} />
+              </a>
+            </article>)}
+          </div>}
+          {!busy && !error && searched && foods.length === 0 && <p role="status" className="field-help">
+            {t('No matching USDA food records were found. Try a broader food name.', 'No se encontraron registros coincidentes. Prueba con un nombre más general.')}
+          </p>}
+          <p className="field-help">{t('Source: USDA FoodData Central. Records are not ranked by popularity and do not establish health benefits.',
+            'Fuente: USDA FoodData Central. Los registros no se clasifican por popularidad ni establecen beneficios para la salud.')}</p>
           {[
             t('What foods provide magnesium?', '¿Qué alimentos son fuente de magnesio?'),
             t('What foods provide vitamin D?', '¿Qué alimentos contienen vitamina D?'),
